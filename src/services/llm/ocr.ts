@@ -16,7 +16,7 @@ export function createOCRService(config: OCRServiceConfig): OCRService {
     async extractText(imageBuffer: Buffer): Promise<string> {
       const result = await hf.imageToText({
         model: config.model,
-        data: imageBuffer,
+        data: new Blob([new Uint8Array(imageBuffer)]),
       });
 
       return result.generated_text?.trim() ?? "";
